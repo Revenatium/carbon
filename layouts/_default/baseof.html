@@ -23,15 +23,14 @@
     {{ end }}
 
     {{ $stylesheet := .Site.Data.webpack.main }}
-    {{ if and .IsHome (eq (getenv "CONTEXT") "production") }}
-    <style>
-      {{ partial "build.css" | safeCSS }}
-    </style>
-    {{ end }}
+    {{ if eq (getenv "HUGO_ENV") "production" }}
+    <style>{{ partial "build.css" | safeCSS }}</style>
+    {{ else }}
     {{ with $stylesheet.css }}
     <link rel="preload" as="style" href="{{ relURL . }}" />
     <link href="{{ relURL . }}" rel="stylesheet" />
-    {{ end}}
+    {{ end }}
+    {{ end }}
     {{ if ne .Params.hideBookerForGood true }}
       {{ if .Site.Params.newBookerURL }}
     <link rel="preload" as="script" href='{{ replace .Site.Params.newBookerURL "[file]" "bundle.js"}}' />
