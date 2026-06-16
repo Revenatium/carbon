@@ -39,13 +39,13 @@
                <p>{{.description}}</p>
                <h5>{{ i18n "prices"}}</h5>
                {{ if eq $chargeType "PERSON_PRICE" }}
-                  <strong>{{ i18n "perPerson" }}:</strong> ${{ lang.NumFmt 0 .ratePrice.priceAdult "- . ," }} {{ .ratePrice.currency }}
+                  <strong>{{ i18n "perPerson" }}:</strong> ${{ lang.NumFmt 2 .ratePrice.priceAdult "- . ," | strings.TrimRight "0" | strings.TrimRight "." }} {{ .ratePrice.currency }}
                {{ else }}
                   {{ if not (and (gt .ratePrice.priceAdult -0.5) (lt .ratePrice.priceAdult 0.5)) }}
-                     <strong>{{ i18n "adults" }}:</strong> ${{ lang.NumFmt 0 .ratePrice.priceAdult "- . ," }} {{ .ratePrice.currency }}
+                     <strong>{{ i18n "adults" }}:</strong> ${{ lang.NumFmt 2 .ratePrice.priceAdult "- . ," | strings.TrimRight "0" | strings.TrimRight "." }} {{ .ratePrice.currency }}
                   {{ end }}
                   {{ if not (and (gt .ratePrice.priceChild -0.5) (lt .ratePrice.priceChild 0.5)) }}
-                     <strong>{{ i18n "minors" }}:</strong> ${{ lang.NumFmt 0 .ratePrice.priceChild "- . ," }} {{ .ratePrice.currency }}
+                     <strong>{{ i18n "minors" }}:</strong> ${{ lang.NumFmt 2 .ratePrice.priceChild "- . ," | strings.TrimRight "0" | strings.TrimRight "." }} {{ .ratePrice.currency }}
                   {{ end }}
                {{end}}
             </div>

@@ -51,9 +51,9 @@
    <div class="list-item-grid-bottom">
    <p class="list-item-grid-description">
    {{ if eq $chargeType "UNIT_PRICE" }}
-   {{ i18n "from" }} ${{ lang.NumFmt 0 $min "- . ," }} {{ $currency }} {{ i18n "perUnit"}}
+   {{ i18n "from" }} ${{ lang.NumFmt 2 $min "- . ," | strings.TrimRight "0" | strings.TrimRight "." }} {{ $currency }} {{ i18n "perUnit"}}
    {{ else }}
-   {{ i18n "from" }} ${{ lang.NumFmt 0 $min "- . ," }} {{ $currency }} {{ i18n "perPerson"}}
+   {{ i18n "from" }} ${{ lang.NumFmt 2 $min "- . ," | strings.TrimRight "0" | strings.TrimRight "." }} {{ $currency }} {{ i18n "perPerson"}}
    {{end}}
    </p>
    <button class="btn btn-outline-primary" data-toggle="modal" data-target="#itm-modal-services-{{.id}}">{{ i18n "moreInfo" }}</button>
