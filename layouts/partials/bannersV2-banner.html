@@ -55,27 +55,47 @@
    <div class="itm-video-background itm-background {{ if $hasDestopVideo }}desktop-show{{ end }} {{ if $hasMobileVideo }}mobile-show{{ end }}">
       <div class="itm-video-foreground">
          <video playsinline autoplay loop muted class="itm-video">
+            {{ $retinaSuffix := `and (min-resolution: 144dpi), %s and (-webkit-min-device-pixel-ratio: 2.0)` }}
+            {{ $retinaFallback := `(min-resolution: 144dpi), (-webkit-min-device-pixel-ratio: 2.0)` }}
             {{ if $hasDestopVideo }}
+            <source media="(min-width:1200px) {{ printf $retinaSuffix `(min-width:1200px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="(min-width:1200px) {{ printf $retinaSuffix `(min-width:1200px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200,dpr_2.0/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="(min-width:1200px) {{ printf $retinaSuffix `(min-width:1200px)` }}" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_1200,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4">
             <source media="(min-width:1200px)" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source media="(min-width:1200px)" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
             <source media="(min-width:1200px)" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_1200/` $desktopPath `.mp4` }}" type="video/mp4">
+            <source media="(min-width:820px) {{ printf $retinaSuffix `(min-width:820px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_992,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="(min-width:820px) {{ printf $retinaSuffix `(min-width:820px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_992,dpr_2.0/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="(min-width:820px) {{ printf $retinaSuffix `(min-width:820px)` }}" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_992,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4">
             <source media="(min-width:820px)" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_992/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source media="(min-width:820px)" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_992/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
             <source media="(min-width:820px)" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_992/` $desktopPath `.mp4` }}" type="video/mp4">
+            <source media="(min-width:768px) {{ printf $retinaSuffix `(min-width:768px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_768,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="(min-width:768px) {{ printf $retinaSuffix `(min-width:768px)` }}" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_768,dpr_2.0/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="(min-width:768px) {{ printf $retinaSuffix `(min-width:768px)` }}" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_768,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4">
             <source media="(min-width:768px)" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_768/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source media="(min-width:768px)" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_768/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
             <source media="(min-width:768px)" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_768/` $desktopPath `.mp4` }}" type="video/mp4">
             {{ end }}
             {{ if $hasMobileVideo }}
+            <source media="(max-width:767px) {{ printf $retinaSuffix `(max-width:767px)` }}" src="{{ print .mobile.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_425,dpr_2.0/` $mobilePath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="(max-width:767px) {{ printf $retinaSuffix `(max-width:767px)` }}" src="{{ print .mobile.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_425,dpr_2.0/` $mobilePath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="(max-width:767px) {{ printf $retinaSuffix `(max-width:767px)` }}" src="{{ print .mobile.base `video/upload/c_limit,q_auto,w_425,dpr_2.0/` $mobilePath `.mp4` }}" type="video/mp4">
             <source media="(max-width:767px)" src="{{ print .mobile.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_425/` $mobilePath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source media="(max-width:767px)" src="{{ print .mobile.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_425/` $mobilePath `.webm` }}" type="video/webm; codecs=vp9">
             <source media="(max-width:767px)" src="{{ print .mobile.base `video/upload/c_limit,q_auto,w_425/` $mobilePath `.mp4` }}" type="video/mp4">
             {{ end }}
             {{ if $hasDestopVideo }}
+            <source media="{{ $retinaFallback }}" src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="{{ $retinaFallback }}" src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200,dpr_2.0/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="{{ $retinaFallback }}" src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_1200,dpr_2.0/` $desktopPath `.mp4` }}" type="video/mp4">
             <source src="{{ print .desktop.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200/` $desktopPath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source src="{{ print .desktop.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200/` $desktopPath `.webm` }}" type="video/webm; codecs=vp9">
             <source src="{{ print .desktop.base `video/upload/c_limit,q_auto,w_1200/` $desktopPath `.mp4` }}" type="video/mp4">
             {{ else }}
+            <source media="{{ $retinaFallback }}" src="{{ print .mobile.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200,dpr_2.0/` $mobilePath `.mp4` }}" type="video/mp4; codecs=hvc1">
+            <source media="{{ $retinaFallback }}" src="{{ print .mobile.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200,dpr_2.0/` $mobilePath `.webm` }}" type="video/webm; codecs=vp9">
+            <source media="{{ $retinaFallback }}" src="{{ print .mobile.base `video/upload/c_limit,q_auto,w_1200,dpr_2.0/` $mobilePath `.mp4` }}" type="video/mp4">
             <source src="{{ print .mobile.base `video/upload/c_limit,f_mp4,q_auto,vc_h265,w_1200/` $mobilePath `.mp4` }}" type="video/mp4; codecs=hvc1">
             <source src="{{ print .mobile.base `video/upload/c_limit,f_webm,q_auto,vc_vp9,w_1200/` $mobilePath `.webm` }}" type="video/webm; codecs=vp9">
             <source src="{{ print .mobile.base `video/upload/c_limit,q_auto,w_1200/` $mobilePath `.mp4` }}" type="video/mp4">
