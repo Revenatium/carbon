@@ -1,0 +1,7 @@
+baseURL = "/"
+languageCode = "en"
+theme = "carbon"
+disableKinds = ["RSS", "sitemap", "taxonomy", "taxonomyTerm", "robotsTXT", "404"]
+
+[params]
+  imageBase = "https://example.com/"

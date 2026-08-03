@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>bannersV2-banner test cases</title></head>
+<body>
+{{ $cases := slice
+  (dict "id" "both-image"
+    "desktop" (dict "base" "https://example.com/" "path" "desktop.jpg" "position" "c_fill,g_center")
+    "mobile" (dict "base" "https://example.com/" "path" "mobile.jpg" "position" "c_fill,g_center"))
+  (dict "id" "video-null"
+    "desktop" (dict "base" "https://example.com/" "path" "desktop.mp4" "position" "c_fill,g_center")
+    "mobile" "")
+  (dict "id" "video-video"
+    "desktop" (dict "base" "https://example.com/" "path" "desktop.mp4" "position" "c_fill,g_center")
+    "mobile" (dict "base" "https://example.com/" "path" "mobile.mp4" "position" "c_fill,g_center"))
+  (dict "id" "video-image"
+    "desktop" (dict "base" "https://example.com/" "path" "desktop.mp4" "position" "c_fill,g_center")
+    "mobile" (dict "base" "https://example.com/" "path" "mobile.jpg" "position" "c_fill,g_center"))
+  (dict "id" "image-video"
+    "desktop" (dict "base" "https://example.com/" "path" "desktop.jpg" "position" "c_fill,g_center")
+    "mobile" (dict "base" "https://example.com/" "path" "mobile.mp4" "position" "c_fill,g_center"))
+}}
+{{ range $index, $case := $cases }}
+<section data-testid="{{ $case.id }}">
+  {{ $banner := dict "desktop" $case.desktop "mobile" $case.mobile }}
+  {{ partial "bannersV2-banner" (dict "active" false "isCarousel" false "banner" $banner "version" "2" "main" $ "index" $index) }}
+</section>
+{{ end }}
+</body>
+</html>
