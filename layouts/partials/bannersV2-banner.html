@@ -43,15 +43,25 @@
 {{ $desktopInfoAlign := print "desktop-align-" (.textAlignDesktop | default "left") }}
 {{ $mobileInfoAlign := print "mobile-align-" (.textAlignMobile | default "left") }}
 {{ $customScratch.Add "infoClasses" (slice "container itm-banner-info-container itm-banner-info-container--dark" $desktopInfoAlign $mobileInfoAlign) }}
+{{ $hasDestopVideo := false }}
+{{ if .desktop }}
 {{ $hasDestopVideo := or (or (strings.HasSuffix .desktop.path ".mp4") (strings.HasSuffix .desktop.path ".webm")) (strings.HasSuffix .desktop.path ".mpeg") }}
-{{ $hasMobileVideo := or (or (strings.HasSuffix .mobile.path ".mp4") (strings.HasSuffix .mobile.path ".webm")) (strings.HasSuffix .mobile.path ".mpeg") }}
+{{ end }}
+{{ $hasMobileVideo := false }}
+{{ if .mobile }}
+   {{ if .mobile.path }}
+      {{ $hasMobileVideo = or (or (strings.HasSuffix .mobile.path ".mp4") (strings.HasSuffix .mobile.path ".webm")) (strings.HasSuffix .mobile.path ".mpeg") }}
+   {{ end }}
+{{ end }}
 {{ $altText := "" }}
 {{ if .title.text }}{{ $altText = .title.text }}{{ else if .hotelName }}{{ $altText = .hotelName }}{{ else }}{{ $altText = print "banner image " (add $bannerIndex 1) }}{{ end }}
 
 <div class="{{ delimit ($customScratch.Get `classes`) ` ` }}">
    {{ if or $hasDestopVideo $hasMobileVideo }}
-   {{ $desktopPath := replaceRE `\.(mp4|webm|mpeg)$` "" .desktop.path}}
-   {{ $mobilePath := replaceRE `\.(mp4|webm|mpeg)$` "" .mobile.path}}
+   {{ $desktopPath := "" }}
+   {{ if .desktop }}{{ $desktopPath = replaceRE `\.(mp4|webm|mpeg)$` "" .desktop.path }}{{ end }}
+   {{ $mobilePath := "" }}
+   {{ if .mobile }}{{ if .mobile.path }}{{ $mobilePath = replaceRE `\.(mp4|webm|mpeg)$` "" .mobile.path }}{{ end }}{{ end }}
    <div class="itm-video-background itm-background {{ if $hasDestopVideo }}desktop-show{{ end }} {{ if $hasMobileVideo }}mobile-show{{ end }}">
       <div class="itm-video-foreground">
          <video playsinline autoplay loop muted class="itm-video">
@@ -112,7 +122,9 @@
       {{print .desktop.base `f_auto,w_992,h_480,` .desktop.position `,dpr_2/` .desktop.path}} 2x" >
       <source media="(min-width: 768px)" srcset="{{print .desktop.base `f_auto,w_768,h_600,` .desktop.position `/` .desktop.path}},
       {{print .desktop.base `f_auto,w_768,h_600,` .desktop.position `,dpr_2/` .desktop.path}} 2x" >
-      {{ if .mobile }}
+      {{ $hasMobilePath := false }}
+      {{ if .mobile }}{{ if .mobile.path }}{{ $hasMobilePath = true }}{{ end }}{{ end }}
+      {{ if $hasMobilePath }}
       <source data-source="mobile" media="(max-width: 767px)" srcset="{{print .mobile.base `f_auto,w_375,h_433,` .mobile.position `/` .mobile.path}},
       {{print .mobile.base `f_auto,w_375,h_433,` .mobile.position `,dpr_2/` .mobile.path}} 2x" >
       {{ else }}
@@ -123,7 +135,7 @@
    </picture>
    {{ end }}
    {{if .desktop.opacity}}<div class="desktop-image opacity" style="opacity: {{ div (float (.desktop.opacity | default 0)) 100 }}"></div>{{end}}
-   {{if .mobile.opacity}}<div class="mobile-image opacity" style="opacity: {{ div (float (.mobile.opacity | default 0)) 100 }}"></div>{{end}}
+   {{if .mobile}}{{if .mobile.opacity}}<div class="mobile-image opacity" style="opacity: {{ div (float (.mobile.opacity | default 0)) 100 }}"></div>{{end}}{{end}}
    {{if (or .title .subTitle .labelText .actionText) }}
       <div class="{{ delimit ($customScratch.Get `infoClasses`) ` ` }}">
          {{ partial "bannersV2-banner-info" (dict "title" .title "subTitle" .subTitle "actionText" .actionText "labelText" .labelText "actionLink" $actionLink "promotion" .promotion "showButton" .showButton "isButtonUrlExternal" .isButtonUrlExternal "main" $) }}
