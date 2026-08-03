@@ -45,7 +45,7 @@
 {{ $customScratch.Add "infoClasses" (slice "container itm-banner-info-container itm-banner-info-container--dark" $desktopInfoAlign $mobileInfoAlign) }}
 {{ $hasDestopVideo := false }}
 {{ if .desktop }}
-{{ $hasDestopVideo := or (or (strings.HasSuffix .desktop.path ".mp4") (strings.HasSuffix .desktop.path ".webm")) (strings.HasSuffix .desktop.path ".mpeg") }}
+{{ $hasDestopVideo = or (or (strings.HasSuffix .desktop.path ".mp4") (strings.HasSuffix .desktop.path ".webm")) (strings.HasSuffix .desktop.path ".mpeg") }}
 {{ end }}
 {{ $hasMobileVideo := false }}
 {{ if .mobile }}
