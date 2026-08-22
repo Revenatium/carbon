@@ -6,7 +6,6 @@
 // selectively import components we need from bootstrap
 // see: node_modules/bootstrap/scss/bootstrap.scss
 @import 'vendor/bootstrap';
-@import 'vendor/swiper';
 
 @import 'components/icons';
 @import 'components/topbar';
@@ -47,7 +46,6 @@
 @import 'components/grid-rooms';
 @import 'components/slider-gallery';
 @import 'components/gallery-with-thumbnails';
-@import 'swiper/swiper-bundle';
 @import 'components/grid-gallery';
 @import 'components/deal2.scss';
 @import 'components/stage3.scss';

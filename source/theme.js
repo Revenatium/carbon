@@ -17,7 +17,7 @@ import "./addons/jquery.validate";
 
 import Swiper from "swiper";
 import { Navigation, Pagination, Scrollbar, Thumbs, Mousewheel } from "swiper/modules";
-// import "swiper/swiper-bundle.css";
+import "swiper/swiper-bundle.css";
 
 import { showMagnificGallery } from "./magnific";
 
