@@ -33,7 +33,7 @@
       "sass-loader": "7.2.0",
       "sticky-sidebar": "^3.3.1",
       "style-loader": "^0.23.1",
-      "swiper": "^11.2.4",
+      "swiper": "^12.2.0",
       "terser-webpack-plugin": "^1.2.3",
       "webpack": "^4.25.1",
       "webpack-cli": "^3.2.3",
