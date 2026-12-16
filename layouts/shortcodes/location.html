@@ -1,12 +1,31 @@
 {{ $lng := .Get "lng" }}
 {{ $showDirections := .Get "showDirections" }}
 {{ $showStreetView := .Get "showStreetView" }}
+{{/* Búsqueda del mapa: param "query", luego site.Params.mapQuery (nombre del hotel + ciudad) y si no hay, coordenadas */}}
+{{/* Algunos sitios traen lng="-105.11,17" (copiado de la URL de Google): solo se toma el número antes de la coma */}}
+{{ $coords := printf "%s,%s" (index (split (.Get "lat") ",") 0) (index (split $lng ",") 0) }}
+{{ $query := .Get "query" | default .Site.Params.mapQuery | default $coords }}
+{{ $zoom := .Get "zoom" | default "16" }}
+{{ $lang := .Site.Language.Lang }}
+{{/* Por defecto: iframe de Google Maps sin API key.
+     Si el sitio define maps_embed_key (llave restringida a Maps Embed API, gratis), se usa Maps Embed API:
+     es el respaldo por si Google deja de soportar el embed sin llave. */}}
+{{ $src := printf "https://www.google.com/maps?q=%s&z=%s&hl=%s&output=embed" ($query | urlquery) $zoom $lang }}
+{{ with .Site.Params.maps_embed_key }}
+{{ $src = printf "https://www.google.com/maps/embed/v1/place?key=%s&q=%s&zoom=%s&language=%s" . ($query | urlquery) $zoom $lang }}
+{{ end }}
 <div>
    {{ with .Get "showTitle"}}
    <h2>{{ i18n "location"}}</h2>
    {{ end }}
    {{ .Inner }}
-   <div id="map" class="itm-map"></div>
+   <iframe
+      class="itm-map d-block border-0"
+      src="{{ $src }}"
+      title="{{ i18n "location" | default "Mapa" }}"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen></iframe>
    {{ if or ($showDirections) ($showStreetView) }}
    <div class="map-btns mt-4 text-center">
       {{ if $showDirections }}
@@ -29,21 +48,3 @@
     </div>
     {{ end }}
 </div>
-
-<script>
-function initMap() {
-   var uluru = { lat: parseFloat({{ .Get "lat" }}), lng: parseFloat({{ .Get "lng" }}) };
-   var map = new google.maps.Map(document.getElementById('map'), {
-      zoom: parseInt({{ .Get "zoom" }}),
-      scrollwheel: false,
-      center: uluru
-   });
-   var marker = new google.maps.Marker({
-      position: uluru,
-      map: map
-   });
-}
-</script>
-{{ if .Site.Params.maps_api_key }}
-<script async defer src="https://maps.googleapis.com/maps/api/js?key={{ .Site.Params.maps_api_key }}&callback=initMap"></script>
-{{ end }}

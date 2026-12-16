@@ -124,9 +124,13 @@ Enjoy a day in the different cenotes of the Riviera Maya.
 {{< /circleAmenity >}}
 ```
 
-**location (lat, lng, zoom, [inner])**
+**location (lat, lng, zoom, [query], [showDirections], [showStreetView], [inner])**
 
-Agrega la sección completa de ubicación con título predefinido, descripción (inner) y un mapa de google con un marcador en el lat, lng dado con el zoom especificado.
+Agrega la sección completa de ubicación con título predefinido, descripción (inner) y un mapa de Google embebido (iframe, **no requiere api key**) con el zoom especificado.
+
+El mapa busca, en este orden: el parámetro `query` del shortcode, el parámetro del sitio `mapQuery` (recomendado: nombre del hotel + ciudad, así Google muestra la ficha del negocio con dirección y reseñas) y, si no hay ninguno, las coordenadas `lat`, `lng`. `lat` y `lng` también se usan para los botones de "Cómo llegar" y Street View.
+
+**Respaldo con Maps Embed API (`maps_embed_key`)**: si Google dejara de soportar el mapa embebido sin llave, se puede definir el parámetro del sitio `maps_embed_key` y el shortcode usará [Maps Embed API](https://developers.google.com/maps/documentation/embed/get-started) con la misma búsqueda. Usar una llave restringida **solo** a Maps Embed API y por dominio (HTTP referrer); Maps Embed API no tiene costo. La llave se inyecta en el build (variable de entorno de Netlify, p. ej. `HUGOxPARAMSxMAPS_EMBED_KEY`), no se escribe en el repo. Si `maps_embed_key` no está definido o está vacío, se usa el mapa sin llave.
 
 ```md
 {{< location lat="20.504572" lng="-87.217174" zoom="16">}}
@@ -208,7 +212,7 @@ En el sitio se utilizan varios parámetros para su correcto funcionamiento y mos
 [params]
   bookerURL = "https://assets.revenatium.com/hotelsoulbeach/es-mx/1.0.17/bundle.js"
   bookingEngineURL = "https://hotelsoulbeach.revenatium.com/"
-  maps_api_key = "AIzaSyAEPUa9BewKC1YXZp0l1-kNtUK223IAKGM"
+  mapQuery = "Hotel Soul Beach, Playa del Carmen" # búsqueda del mapa de ubicación (nombre del hotel + ciudad)
   logoURL = "https://res.cloudinary.com/itermotus/q_auto:low,f_auto/assets/hotelsoulbeach/logo.png"
   hotelPhone = "+52 9841475888"
   hotelEmail = "reservaciones@hotelsoulbeach.com"
@@ -334,11 +338,11 @@ El tema ya contiene algunos recursos en la carpeta i18n, si se desean agregar ma
 **Por qué las urls de las imágenes se dividen en *base* y *path*?**
 Por que el tamaño final de la imagen lo decide el template por lo que necesita transformarla y para esto agregará ciertos componentes a la url.
 
- **El mapa no se muestra**
- Google maps requiere una api key que debe proporcionarse en el archivo config.toml, en la seccion [params]:
+ **El mapa no muestra el lugar correcto**
+ El mapa es un iframe de Google Maps sin api key (ya no se usa `maps_api_key`). Si el pin o la ficha no corresponden al hotel, ajusta la búsqueda en el archivo config.toml, en la sección [params], o pasa `query` al shortcode `location`:
  ```toml
  [params]
-   maps_api_key = "miVERRYlongKEY"
+   mapQuery = "Nombre del Hotel, Ciudad"
  ```
  **No se muestra el widget**
  La url del widget es personalizada y por lo tanto debe agregarse integra al archivo config.toml en la sección de params:
